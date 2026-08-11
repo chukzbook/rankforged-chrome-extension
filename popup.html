@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; width: 320px; padding: 14px; background:#f7f8fc; color:#141a2e; margin:0; }
+  h1 { font-size: 15px; margin: 0 0 10px; }
+  label { display:block; font-weight:600; font-size:12px; margin:8px 0 4px; }
+  input { width:100%; box-sizing:border-box; padding:7px; font-size:13px; border:1px solid #ccd3e5; border-radius:7px; }
+  .metric { display:flex; justify-content:space-between; font-size:12.5px; padding:5px 0; border-bottom:1px dashed #e4e8f2; }
+  .ok{color:#0a9d5b;font-weight:700;} .bad{color:#dc2626;font-weight:700;} .warn{color:#d97706;font-weight:700;}
+  .tips { background:#f0f4ff; border-radius:8px; padding:8px 10px; margin-top:8px; font-size:12px; line-height:1.6; }
+  a.cta { display:block; text-align:center; margin-top:10px; padding:9px; background:#4b6ef5; color:#fff; border-radius:7px; text-decoration:none; font-size:13px; font-weight:700; }
+  .brand { text-align:center; font-size:11px; color:#8b93a8; margin-top:8px; }
+  .brand a { color:#4b6ef5; text-decoration:none; }
+</style>
+</head>
+<body>
+<h1>Amazon Book Title Analyzer</h1>
+<label>Book Title</label>
+<input id="title" placeholder="e.g. The Silent Heir" oninput="go()">
+<label>Subtitle (optional)</label>
+<input id="subtitle" placeholder="e.g. A Family Saga Novel" oninput="go()">
+<label>Main keyword</label>
+<input id="keyword" placeholder="e.g. family saga" oninput="go()">
+<div id="out" style="margin-top:10px"></div>
+<a class="cta" href="https://rankforged.com" target="_blank">Full Amazon keyword research → RankForged</a>
+<div class="brand">Free tool by <a href="https://rankforged.com" target="_blank">RankForged</a></div>
+<script>
+function go(){
+  var t=document.getElementById('title').value.trim();
+  var s=document.getElementById('subtitle').value.trim();
+  var kw=document.getElementById('keyword').value.trim().toLowerCase();
+  var full=(t+' '+s).trim();
+  var out=document.getElementById('out');
+  if(!t&&!s){out.innerHTML='';return;}
+  var html='';
+  html+='<div class="metric"><span>Title length</span><span class="'+(t.length>200?'bad':t.length>150?'warn':'ok')+'">'+t.length+'/200</span></div>';
+  html+='<div class="metric"><span>Full length</span><span class="'+(full.length>200?'bad':'ok')+'">'+full.length+'/200</span></div>';
+  var kt=kw&&t.toLowerCase().includes(kw), ks=kw&&s.toLowerCase().includes(kw);
+  html+='<div class="metric"><span>Keyword in title</span><span class="'+(kt?'ok':'bad')+'">'+(kw?(kt?'Yes':'No'):'—')+'</span></div>';
+  html+='<div class="metric"><span>Keyword in subtitle</span><span class="'+(ks?'ok':'bad')+'">'+(kw?(ks?'Yes':'No'):'—')+'</span></div>';
+  var idx=t.toLowerCase().indexOf(kw);
+  html+='<div class="metric"><span>Front-loaded (≤60 chars)</span><span class="'+(kw&&idx>=0&&idx<=60?'ok':kw&&idx>=0?'warn':'bad')+'">'+(kw?(idx>=0&&idx<=60?'Yes':idx>=0?'Past 60':'No'):'—')+'</span></div>';
+  var tips=[];
+  if(t.length>200)tips.push('<b>Title too long.</b> Amazon truncates over 200 chars.');
+  if(kw&&!kt&&!ks)tips.push('<b>Keyword missing.</b> Add it to title or subtitle — it is your #1 ranking signal.');
+  if(kw&&kt&&idx>60)tips.push('<b>Move keyword earlier.</b> Amazon weights the first 60 chars more.');
+  if(!s)tips.push('<b>Add a subtitle.</b> Free real estate for a second keyword.');
+  if(!tips.length)tips.push('<b>Solid title.</b> Find higher-demand phrases in RankForged.');
+  html+='<div class="tips"><b>Tips:</b><br>'+tips.join('<br>')+'</div>';
+  out.innerHTML=html;
+}
+</script>
+</body>
+</html>

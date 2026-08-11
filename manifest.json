@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Amazon Book Title Analyzer by RankForged",
+  "version": "1.0.0",
+  "description": "Check your Amazon/KDP book title length, keyword placement and subtitle split instantly. Free tool by RankForged.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon128.png"
+  },
+  "icons": {
+    "128": "icon128.png"
+  },
+  "permissions": []
+}
